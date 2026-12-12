@@ -1,4 +1,3 @@
-```python
 """
 Palli Bidyut Sync — Utility Data & Grid Operations Automation
 Repository: alaminsohagofficial/palli-bidyut-sync
@@ -16,7 +15,6 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(message)s",
 )
 logger = logging.getLogger("palli_bidyut_sync")
-
 
 # Verified Palli Bidyut (BREB) bill records (29-Nov-2026)
 VERIFIED_BILLS: List[Dict[str, Any]] = [
@@ -65,7 +63,6 @@ def build_sync_summary(bills: List[Dict[str, Any]] = VERIFIED_BILLS) -> Dict[str
         total_bills = round(sum(float(b.get("bill_amount", 0.0)) for b in bills), 2)
         total_fees = round(sum(float(b.get("fee", 0.0)) for b in bills), 2)
         grand_total = round(sum(float(b.get("total_amount", 0.0)) for b in bills), 2)
-
         return {
             "synced_at": datetime.now().isoformat(),
             "record_count": len(bills),
@@ -88,10 +85,13 @@ def write_sync_report(output_path: str = "palli_bidyut_sync_report.json") -> Pat
     summary = build_sync_summary()
     target = Path(output_path)
     target.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
-    logger.info("Sync report written to %s (Grand Total: %.2f BDT)", target, summary.get("grand_total", 0.0))
+    logger.info(
+        "Sync report written to %s (Grand Total: %.2f BDT)",
+        target,
+        summary.get("grand_total", 0.0),
+    )
     return target
 
 
 if __name__ == "__main__":
     write_sync_report()
-```
