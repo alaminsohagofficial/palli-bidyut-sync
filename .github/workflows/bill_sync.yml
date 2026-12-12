@@ -1,6 +1,36 @@
-      - name: Upload Verified Bill Report
+name: Palli Bidyut Bill Sync
+
+on:
+  schedule:
+    # Runs daily at 00:00 UTC (06:00 AM BST / UTC+6)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  sync-bills:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Palli Bidyut sync
+        run: python palli_bidyut_sync.py
+
+      - name: Upload sync report artifact
         uses: actions/upload-artifact@v4
         with:
-          name: verified-palli-bidyut-report
+          name: palli-bidyut-sync-report
           path: palli_bidyut_sync_report.json
-          
+          retention-days: 30
